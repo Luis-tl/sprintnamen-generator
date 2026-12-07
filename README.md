@@ -1,8 +1,16 @@
 # Sprintnamen-Generator
 
-Ein kleiner, deutschsprachiger Generator für kreative Sprintnamen. Er kombiniert ein **Tier** mit einem Begriff aus einer auswählbaren Kategorie. Beide Wörter beginnen mit demselben Buchstaben.
+Ein kleiner, deutschsprachiger Generator für kreative Sprintnamen. Wähle eine Kategorie für den **ersten Teil** (Tiere, Berufe oder Fabelwesen) und eine für den **zweiten Teil** (Essen, Süßigkeiten, Obst oder Gemüse). Beide Wörter beginnen mit demselben Buchstaben.
 
-## Kategorien
+## Auswahlmöglichkeiten
+
+### Erster Teil
+
+- Tiere
+- Berufe
+- Fabelwesen
+
+### Zweiter Teil
 
 - Essen
 - Süßigkeiten
@@ -11,10 +19,11 @@ Ein kleiner, deutschsprachiger Generator für kreative Sprintnamen. Er kombinier
 
 ## Nutzung
 
-1. Wähle eine Kategorie.
-2. Wähle einen Buchstaben von A bis Z.
-3. Klicke auf **Neuen Namen erzeugen**, um eine weitere Kombination zu erhalten.
-4. Mit dem Kopier-Button kannst du den Namen in die Zwischenablage kopieren.
+1. Wähle eine Kategorie für den ersten Teil.
+2. Wähle eine Kategorie für den zweiten Teil.
+3. Wähle einen Buchstaben von A bis Z.
+4. Klicke auf **Neuen Namen erzeugen**, um eine weitere Kombination zu erhalten.
+5. Mit dem Kopier-Button kannst du den Namen in die Zwischenablage kopieren.
 
 Bei seltenen Anfangsbuchstaben können auch international gebräuchliche Begriffe vorkommen.
 
@@ -22,11 +31,11 @@ Bei seltenen Anfangsbuchstaben können auch international gebräuchliche Begriff
 
 Lade die HTML-Datei herunter und öffne sie in einem aktuellen Webbrowser. Die Seite benötigt weder Installation noch Build-Schritt oder Server.
 
-## Online benutzen
+## Live-Version
 
-unter ist der Generator jeder Zeit erreichbar: 
+Am besten benuzt du die Live-Version unter:
+https://luis-tl.github.io/sprintnamen-generator/
 
-https://luis-tl.github.io/sprintnamen-generator/ 
 
 ## Technischer Überblick
 
