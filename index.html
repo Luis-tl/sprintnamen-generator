@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173f35">
-  <meta name="description" content="Generiere kreative Sprintnamen aus einem Tier und Essen, Süßigkeiten, Obst oder Gemüse mit demselben Anfangsbuchstaben.">
+  <meta name="description" content="Generiere kreative Sprintnamen aus Tier, Beruf oder Fabelwesen und Essen, Süßigkeiten, Obst oder Gemüse mit demselben Anfangsbuchstaben.">
   <title>Sprintnamen-Generator</title>
   <style>
     :root {
@@ -117,12 +117,18 @@
 
     <section class="layout" aria-labelledby="headline">
       <div class="content">
-        <div class="eyebrow">Tier trifft Genuss</div>
+        <div class="eyebrow">Zwei Wörter, ein Buchstabe</div>
         <h1 id="headline">Der nächste Sprint hat einen <span>Namen.</span></h1>
-        <p class="intro">Wähle einen Buchstaben und eine Kategorie. Wir kombinieren ein Tier mit einem passenden Begriff, der mit demselben Buchstaben anfängt.</p>
+        <p class="intro">Wähle die Kategorien für beide Namenshälften und einen Buchstaben. Beide Wörter fangen mit demselben Buchstaben an.</p>
 
         <div class="generator" aria-label="Sprintnamen erstellen">
-          <span class="field-label" id="category-label">Kategorie wählen</span>
+          <span class="field-label" id="first-category-label">Ersten Teil wählen</span>
+          <div class="categories" id="first-categories" role="group" aria-labelledby="first-category-label">
+            <button class="category" type="button" data-first-category="animals" aria-pressed="true">Tiere</button>
+            <button class="category" type="button" data-first-category="professions" aria-pressed="false">Berufe</button>
+            <button class="category" type="button" data-first-category="fantasy" aria-pressed="false">Fabelwesen</button>
+          </div>
+          <span class="field-label" id="category-label">Zweiten Teil wählen</span>
           <div class="categories" id="categories" role="group" aria-labelledby="category-label">
             <button class="category" type="button" data-category="food" aria-pressed="false">Essen</button>
             <button class="category" type="button" data-category="sweets" aria-pressed="true">Süßigkeiten</button>
@@ -139,7 +145,7 @@
             </button>
           </div>
         </div>
-        <p class="hint">Wähle erst die Kategorie und dann den Anfangsbuchstaben. Der Sprintname kombiniert immer ein Tier mit einem Begriff aus der gewählten Kategorie.</p>
+        <p class="hint">Wähle eine Kategorie für den ersten Teil und eine für den zweiten Teil. Beide Wörter im Sprintnamen beginnen mit dem ausgewählten Buchstaben.</p>
       </div>
 
       <aside class="result-card" aria-live="polite" aria-atomic="true">
@@ -149,7 +155,7 @@
           <h2 class="name" id="name"><span>Adler</span><span class="join">–</span><span>Amarettini</span></h2>
           <p class="result-caption" id="result-caption">Klingt nach einem Sprint mit Schwung.</p>
         </div>
-        <div class="result-bottom"><span class="counter" id="result-counter">Vorschlag 1</span><span>Tier + Frucht</span></div>
+        <div class="result-bottom"><span class="counter" id="result-counter">Vorschlag 1</span><span id="formula-label">Tiere + Süßigkeiten</span></div>
       </aside>
     </section>
 
@@ -199,13 +205,24 @@
         A: ["Artischocke", "Aubergine", "Avocado"], B: ["Blumenkohl", "Bohne", "Brokkoli"], C: ["Champignon", "Chicorée", "Chinakohl"], D: ["Daikon", "Dicke Bohne", "Dill"], E: ["Eisbergsalat", "Endivie", "Erbse"], F: ["Feldsalat", "Fenchel", "Frühlingszwiebel"], G: ["Gemüsepaprika", "Grünkohl", "Gurke"], H: ["Habanero", "Herzsalat", "Hokkaido-Kürbis"], I: ["Igname", "Inkawurzel", "Ingwer"], J: ["Jalapeño", "Japanischer Rettich", "Jicama"], K: ["Kartoffel", "Kohlrabi", "Kürbis"], L: ["Lauch", "Linse", "Lollo Rosso"], M: ["Mais", "Mangold", "Möhre"], N: ["Navette", "Nopal-Kaktus", "Nüsslisalat"], O: ["Oca", "Ochsenherztomate", "Okra"], P: ["Paprika", "Pastinake", "Porree"], Q: ["Queller", "Quinoa-Sprossen", "Quinoablätter"], R: ["Radieschen", "Rettich", "Rosenkohl"], S: ["Sellerie", "Spargel", "Spinat"], T: ["Taro", "Thai-Aubergine", "Tomate"], U: ["Ube", "Ulluco", "Urkarotte"], V: ["Violette Karotte", "Vitelotte", "Vogerlsalat"], W: ["Wasserkastanie", "Weißkohl", "Wirsing"], X: ["Xà lách", "Xanthosoma", "Xuxu"], Y: ["Yacon", "Yamswurzel", "Yautia"], Z: ["Zuckererbse", "Zucchini", "Zwiebel"]
       }}
     };
+    const firstCategories = {
+      animals: { label: "Tiere", items: Object.fromEntries(Object.entries(words).map(([letter, entry]) => [letter, entry.animals])) },
+      professions: { label: "Berufe", items: {
+        A: ["Architekt", "Arzt", "Astronaut"], B: ["Bäcker", "Bauer", "Busfahrer"], C: ["Chemiker", "Chirurg", "Clown"], D: ["Dachdecker", "Designer", "Dolmetscher"], E: ["Elektriker", "Elektroniker", "Erzieher"], F: ["Feuerwehrmann", "Förster", "Friseurin"], G: ["Gärtner", "Goldschmied", "Grafiker"], H: ["Handwerker", "Hebamme", "Historiker"], I: ["Imker", "Ingenieur", "Informatiker"], J: ["Journalist", "Jurist", "Juwelier"], K: ["Klempner", "Koch", "Krankenpfleger"], L: ["Lackierer", "Lehrerin", "Lokführer"], M: ["Maler", "Mechaniker", "Musiker"], N: ["Näherin", "Notar", "Notfallsanitäter"], O: ["Offizier", "Optiker", "Orthopäde"], P: ["Pfleger", "Pilot", "Polizist"], Q: ["Qualitätsprüfer", "Quartiermeister", "Quantenphysiker"], R: ["Redakteur", "Rettungssanitäter", "Richter"], S: ["Schauspieler", "Schneider", "Schreiner"], T: ["Techniker", "Tierarzt", "Tischler"], U: ["Uhrmacher", "Umweltberater", "Unternehmer"], V: ["Verkäufer", "Vermesser", "Verwaltungsfachangestellter"], W: ["Webdesigner", "Wissenschaftler", "Winzer"], X: ["Xenobiologe", "Xylophonist", "Xylograf"], Y: ["Yachtbauer", "Yogalehrer", "Yogatherapeut"], Z: ["Zahnarzt", "Zimmermann", "Zugführer"]
+      }},
+      fantasy: { label: "Fabelwesen", items: {
+        A: ["Alp", "Alraune", "Anansi"], B: ["Banshee", "Basilisk", "Berggeist"], C: ["Cerberus", "Chimäre", "Cyclop"], D: ["Dämon", "Drache", "Dryade"], E: ["Einhorn", "Elf", "Erdgeist"], F: ["Faun", "Fee", "Feuergeist"], G: ["Geist", "Gnom", "Greif"], H: ["Hexe", "Hippogreif", "Hydra"], I: ["Ifrit", "Inkubus", "Irrlicht"], J: ["Jackalope", "Jiangshi", "Jötunn"], K: ["Kitsune", "Kobold", "Kraken"], L: ["Leprechaun", "Lindwurm", "Lykanthrop"], M: ["Mantikor", "Meerjungfrau", "Minotaurus"], N: ["Naga", "Nachtmahr", "Nixe"], O: ["Oger", "Oni", "Ork"], P: ["Pegasus", "Phönix", "Poltergeist"], Q: ["Qareen", "Qilin", "Quetzalcoatl"], R: ["Riese", "Rok", "Rusalka"], S: ["Satyr", "Sirene", "Sphinx"], T: ["Tanuki", "Troll", "Triton"], U: ["Undine", "Ungeheuer", "Urdrache"], V: ["Vampir", "Vila", "Vodyanoy"], W: ["Waldgeist", "Werwolf", "Wichtel"], X: ["Xiezhi", "Xolotl", "Xuanwu"], Y: ["Yeti", "Yōkai", "Yowie"], Z: ["Zentaur", "Zombie", "Zwerg"]
+      }}
+    };
     let selected = "A";
+    let selectedFirstCategory = "animals";
     let selectedCategory = "sweets";
     let count = 1;
     let currentName = "Adler–Amarettini";
-    let lastAnimal = "Adler";
+    let lastFirstWord = "Adler";
     let lastItem = "Amarettini";
     let lastLetter = "A";
+    let lastFirstCategory = "animals";
     let lastCategory = "sweets";
     let toastTimer;
     const lettersEl = document.getElementById("letters");
@@ -214,7 +231,7 @@
       lettersEl.replaceChildren();
       alphabet.forEach((letter) => {
         const button = document.createElement("button");
-        const available = Boolean(words[letter]?.animals.length && categories[selectedCategory].items[letter]?.length);
+        const available = Boolean(firstCategories[selectedFirstCategory].items[letter]?.length && categories[selectedCategory].items[letter]?.length);
         button.type = "button";
         button.className = "letter";
         button.textContent = letter;
@@ -227,11 +244,26 @@
     }
 
     function updateMetadata() {
+      const firstCategory = firstCategories[selectedFirstCategory];
+      const firstWords = firstCategory.items[selected] || [];
       const category = categories[selectedCategory];
       const items = category.items[selected] || [];
       document.getElementById("selected-letter").textContent = selected;
-      document.getElementById("pair-count").textContent = `${words[selected].animals.length} Tiere · ${items.length} ${category.plural}`;
-      document.getElementById("result-caption").textContent = `Tier + ${category.label}`;
+      document.getElementById("pair-count").textContent = `${firstWords.length} ${firstCategory.label} · ${items.length} ${category.plural}`;
+      document.getElementById("result-caption").textContent = `Beide Wörter beginnen mit ${selected}.`;
+      document.getElementById("formula-label").textContent = `${firstCategory.label} + ${category.label}`;
+    }
+
+    function chooseFirstCategory(categoryKey) {
+      selectedFirstCategory = categoryKey;
+      document.querySelectorAll("[data-first-category]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.firstCategory === categoryKey));
+      });
+      const availableLetters = alphabet.filter((letter) => firstCategories[categoryKey].items[letter]?.length && categories[selectedCategory].items[letter]?.length);
+      if (!availableLetters.includes(selected)) selected = availableLetters[0];
+      renderLetters();
+      updateMetadata();
+      makeName();
     }
 
     function chooseLetter(letter) {
@@ -245,10 +277,10 @@
 
     function chooseCategory(categoryKey) {
       selectedCategory = categoryKey;
-      document.querySelectorAll(".category").forEach((button) => {
+      document.querySelectorAll("[data-category]").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.category === categoryKey));
       });
-      const availableLetters = alphabet.filter((letter) => categories[categoryKey].items[letter]?.length);
+      const availableLetters = alphabet.filter((letter) => firstCategories[selectedFirstCategory].items[letter]?.length && categories[categoryKey].items[letter]?.length);
       if (!availableLetters.includes(selected)) selected = availableLetters[0];
       renderLetters();
       updateMetadata();
@@ -267,26 +299,27 @@
     }
 
     function makeName() {
-      const animalList = words[selected]?.animals || [];
+      const firstList = firstCategories[selectedFirstCategory].items[selected] || [];
       const itemList = categories[selectedCategory].items[selected] || [];
-      if (!animalList.length || !itemList.length) return;
-      const sameChoice = selected === lastLetter && selectedCategory === lastCategory;
-      const animal = sameChoice ? pickDifferent(animalList, lastAnimal) : randomItem(animalList);
+      if (!firstList.length || !itemList.length) return;
+      const sameChoice = selected === lastLetter && selectedFirstCategory === lastFirstCategory && selectedCategory === lastCategory;
+      const firstWord = sameChoice ? pickDifferent(firstList, lastFirstWord) : randomItem(firstList);
       const item = sameChoice ? pickDifferent(itemList, lastItem) : randomItem(itemList);
-      currentName = `${animal}–${item}`;
-      lastAnimal = animal;
+      currentName = `${firstWord}–${item}`;
+      lastFirstWord = firstWord;
       lastItem = item;
       lastLetter = selected;
+      lastFirstCategory = selectedFirstCategory;
       lastCategory = selectedCategory;
       const nameEl = document.getElementById("name");
-      const animalEl = document.createElement("span");
+      const firstWordEl = document.createElement("span");
       const separatorEl = document.createElement("span");
       const itemEl = document.createElement("span");
-      animalEl.textContent = animal;
+      firstWordEl.textContent = firstWord;
       separatorEl.className = "join";
       separatorEl.textContent = "–";
       itemEl.textContent = item;
-      nameEl.replaceChildren(animalEl, separatorEl, itemEl);
+      nameEl.replaceChildren(firstWordEl, separatorEl, itemEl);
       document.getElementById("result-letter").textContent = `Buchstabe ${selected}`;
       count += 1;
       document.getElementById("result-counter").textContent = `Vorschlag ${count}`;
@@ -319,7 +352,10 @@
 
     renderLetters();
     updateMetadata();
-    document.querySelectorAll(".category").forEach((button) => {
+    document.querySelectorAll("[data-first-category]").forEach((button) => {
+      button.addEventListener("click", () => chooseFirstCategory(button.dataset.firstCategory));
+    });
+    document.querySelectorAll("[data-category]").forEach((button) => {
       button.addEventListener("click", () => chooseCategory(button.dataset.category));
     });
     document.getElementById("generate").addEventListener("click", makeName);
